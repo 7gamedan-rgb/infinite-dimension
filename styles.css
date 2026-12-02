@@ -28,3 +28,5 @@ footer{border-top:1px solid var(--line);padding:35px max(calc((100vw - var(--max
 .administrator-card p { margin: 6px 0 0; color: var(--muted); font-size: 11px; }
 @media(max-width:800px) { .administrator-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } .administrator-card { min-height: 165px; padding: 19px; } }
 @media(max-width:430px) { .administrator-grid { grid-template-columns: 1fr; } }
+
+.administrator-directory{margin-top:85px;padding-top:55px;border-top:1px solid var(--line)}.administrator-directory .section-heading{margin-bottom:25px}.administrator-directory .section-desc{margin-top:12px}
