@@ -1,39 +1,49 @@
-# INFINITE DIMENSION — 1차 버전
+# INFINITE DIMENSION — Supabase 연동 버전
 
-캐릭터 도감과 세계관 아카이브 중심의 정적 웹사이트입니다.
+기존 정적 사이트 구조를 유지하며 Supabase JS v2 CDN을 통해 DB와 Auth를 연결합니다. 별도 서버나 빌드 과정은 필요하지 않습니다.
 
-## 현재 포함된 기능
-- HOME / CHARACTERS / WORLD / ABOUT 페이지
-- 제공된 자료를 기반으로 한 10명의 캐릭터 초기 데이터
-- 캐릭터 상세 페이지 및 이름 검색
-- 무한 차원 / 시간선과 인과율 / 캐릭터 세계관 소개
-- 관리자 화면에서 캐릭터 추가·수정·삭제
-- 세계관 문서 추가·수정
-- JSON 백업 내보내기 및 가져오기
-- 브라우저 localStorage 저장
+## 포함 기능
+- 기존 HOME / CHARACTERS / WORLD / ABOUT 화면 유지
+- 기존 캐릭터 10명 및 세계관 초기 자료 유지
+- Supabase 공개 데이터 읽기
+- Supabase Auth 이메일/비밀번호 로그인
+- `admin_users`에 등록된 계정만 캐릭터/세계관 저장 및 삭제
+- 초기 자료 서버 등록, 서버 데이터 새로고침, JSON 백업/가져오기
 
-## 실행
-`index.html`을 브라우저에서 열면 됩니다. GitHub Pages에 올릴 때는 이 폴더 안의 파일을 저장소 루트에 업로드하세요.
+## 1. 데이터베이스 준비
+1. Supabase 프로젝트 생성 → SQL Editor 열기
+2. `supabase-schema.sql` 전체를 실행
+3. Project Settings → API에서 Project URL과 anon 또는 publishable key 확인
 
-## 중요한 저장 범위
-현재 관리자 화면의 변경 사항은 **현재 브라우저의 localStorage**에 저장됩니다. 따라서 다른 사람의 기기나 다른 브라우저와 자동 공유되지 않습니다. 공개 서비스에서 모든 방문자에게 동일한 자료를 제공하고, 관리자 변경 사항을 서버에 저장하려면 Supabase 연동을 추가해야 합니다.
+## 2. 관리자 등록
+1. Authentication → Users에서 관리자 사용자를 생성/초대
+2. 사용자의 UUID를 복사
+3. SQL Editor에서 다음 쿼리를 실행하고 UUID를 교체:
 
-## GitHub Pages 배포
-1. GitHub에서 새 저장소를 만들거나 기존 저장소를 엽니다.
-2. `index.html`, `styles.css`, `app.js`를 저장소 최상위에 업로드합니다.
-3. Settings → Pages → Deploy from a branch → `main` / `/(root)`를 선택합니다.
-4. 저장 후 표시되는 Pages 주소로 접속합니다.
+```sql
+insert into public.admin_users(user_id) values ('YOUR-AUTH-USER-UUID');
+```
 
-## 관리자 접근
-상단 `ADMIN` 메뉴에서 관리 화면으로 이동합니다. 이 버전에는 관리자 로그인/권한 인증이 없습니다. 로컬 프로토타입으로만 사용하세요. 실제 공개 사이트에 관리자 기능을 배포하기 전에는 Supabase Auth와 Row Level Security 정책을 적용해야 합니다.
+## 3. 사이트 연결
+1. `index.html`, `styles.css`, `app.js`를 GitHub Pages 저장소에 업로드
+2. 사이트의 ADMIN → 데이터 / 백업으로 이동
+3. Project URL과 anon/publishable 키 입력 → 연결 설정 저장 → 연결 테스트
+4. 관리자 이메일/비밀번호로 로그인
+5. 최초 1회 `초기 자료를 Supabase에 등록` 실행
 
-## 코드로 수정
-- 캐릭터 초기 데이터: `app.js`의 `seedCharacters`
-- 세계관 초기 문서: `app.js`의 `seedWorld`
-- 디자인: `styles.css`
-- 페이지 구조: `index.html`
+## 보안 주의
+- 웹사이트에는 anon/publishable 키만 사용합니다. `service_role` 또는 secret key는 절대 프론트엔드나 GitHub에 넣지 마세요.
+- 공개 읽기/관리자 쓰기 권한은 RLS 정책으로 통제합니다. 관리자 UUID를 `admin_users`에 등록한 사용자만 쓰기 가능합니다.
+- Project URL과 anon/publishable 키는 브라우저 localStorage에 저장되므로 기기별로 한 번 입력해야 합니다.
+- 로그인 세션은 Supabase Auth가 브라우저에 저장합니다.
 
-## 이미지 등록
-관리자 → 캐릭터 관리 → 이미지 URL에 공개적으로 접근 가능한 이미지 URL을 입력합니다. 개인 컴퓨터의 로컬 경로는 다른 방문자에게 표시되지 않습니다.
+## 범위 및 주의
+- 이 버전은 정적 웹사이트를 유지합니다. 이미지 Storage 업로드, 소설 관리, 게임 다운로드 기능은 아직 포함하지 않습니다.
+- 세계관 문서 편집은 기존 UI처럼 추가/수정 기능을 제공합니다.
+- Supabase 연결 실패 시 로컬 캐시 또는 초기 데이터가 표시될 수 있습니다. ADMIN 화면 상태 메시지로 서버 저장 성공 여부를 확인하세요.
 
-게임 다운로드와 소설 읽기는 이번 1차 버전에 포함하지 않았습니다.
+
+## v2 관리자 분류 추가
+- WORLD ARCHIVE에 경계, 지식, 허무, 심연, 공허, 상실의 6개 관리자 분류 칸을 추가했습니다.
+- 현재는 분류와 이름만 배치했으며, 개별 설정·권능·과거·구원 서사는 추후 자료를 받아 추가합니다.
+- 정적 HTML/CSS/JavaScript 구조를 유지하며 Supabase 연결은 변경하지 않았습니다.

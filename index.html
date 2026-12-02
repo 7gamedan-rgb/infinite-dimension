@@ -82,6 +82,19 @@
           <article class="world-card"><span class="number">04</span><div class="world-icon">◎</div><h3>규모와 한계</h3><p>세계의 규모와 존재의 권능, 영향력은 서로 별개의 개념이다. 거대한 존재 규모가 곧 모든 영역에 대한 지배권을 의미하지는 않는다.</p></article>
         </div>
       </div>
+      <div class="section-wrap administrator-world" id="administrators">
+        <div class="section-kicker">06 / THE SIX ADMINISTRATORS</div>
+        <h2>무한 차원의 관리자</h2>
+        <p class="section-desc">무한 차원을 이루는 여섯 관리자들의 기록 공간.</p>
+        <div class="administrator-grid">
+          <article class="administrator-card"><span class="number">01 / ADMINISTRATOR</span><div class="administrator-symbol">⌁</div><h3>경계</h3><p>경계의 관리자</p></article>
+          <article class="administrator-card"><span class="number">02 / ADMINISTRATOR</span><div class="administrator-symbol">◇</div><h3>지식</h3><p>지식의 관리자</p></article>
+          <article class="administrator-card"><span class="number">03 / ADMINISTRATOR</span><div class="administrator-symbol">∅</div><h3>허무</h3><p>허무의 관리자</p></article>
+          <article class="administrator-card"><span class="number">04 / ADMINISTRATOR</span><div class="administrator-symbol">◉</div><h3>심연</h3><p>심연의 관리자</p></article>
+          <article class="administrator-card"><span class="number">05 / ADMINISTRATOR</span><div class="administrator-symbol">○</div><h3>공허</h3><p>공허의 관리자</p></article>
+          <article class="administrator-card"><span class="number">06 / ADMINISTRATOR</span><div class="administrator-symbol">✧</div><h3>상실</h3><p>상실의 관리자</p></article>
+        </div>
+      </div>
       <div class="section-wrap character-world">
         <div class="section-kicker">05 / CHARACTER WORLDS</div><h2>캐릭터 세계관</h2>
         <p class="section-desc">캐릭터 세계관은 무한 차원 내부에 존재하는 독립적인 현실의 구성 단위다. 캐릭터뿐 아니라 역사, 문명, 법칙, 환경, 사건과 관계를 포괄한다.</p>
@@ -98,7 +111,7 @@
     <section id="admin" class="page">
       <div class="page-banner admin-banner"><p class="eyebrow">CONTENT MANAGEMENT</p><h1>ADMIN<br><em>CONSOLE</em></h1><p>캐릭터와 세계관 자료를 관리하는 공간.</p></div>
       <div class="section-wrap admin-wrap">
-        <div class="admin-warning"><b>관리자 모드 안내</b><p>현재 버전은 브라우저에 저장되는 로컬 관리 모드야. 실제 여러 기기에서 공유하려면 Supabase 설정과 관리자 인증을 연결해야 해. 공개 사이트에 비밀 키를 넣으면 안 돼.</p></div>
+        <div class="admin-warning"><b>Supabase 연결 안내</b><p>정적 웹사이트 방식으로 Supabase 데이터베이스와 인증을 연결합니다. 브라우저에는 프로젝트 URL과 anon/publishable 키만 입력하세요. service_role 키는 절대 입력하거나 공개 저장소에 올리지 마세요.</p></div>
         <div class="admin-tabs"><button class="tab active" data-tab="charactersTab">캐릭터 관리</button><button class="tab" data-tab="worldTab">세계관 문서 관리</button><button class="tab" data-tab="settingsTab">데이터 / 백업</button></div>
         <div id="charactersTab" class="admin-panel active">
           <div class="admin-panel-head"><h2>캐릭터 편집</h2><button class="button primary small" id="addCharacter">＋ 캐릭터 추가</button></div>
@@ -107,12 +120,13 @@
           </form></div>
         </div>
         <div id="worldTab" class="admin-panel"><h2>세계관 문서 관리</h2><p class="muted">세계관 문구를 수정하면 해당 문서의 본문이 업데이트돼. 새 문서는 제목과 내용을 추가할 수 있어.</p><div id="worldEditorList" class="world-editor-list"></div><form id="worldForm" class="editor-form world-form"><label>문서 제목<input name="title" required></label><label>분류<input name="category" placeholder="예: 세계관 개념"></label><label>내용<textarea name="content" rows="9" required></textarea></label><button class="button primary" type="submit">문서 저장</button></form></div>
-        <div id="settingsTab" class="admin-panel"><h2>데이터 관리</h2><p class="muted">현재 브라우저에 저장된 설정 데이터를 JSON으로 내보내거나 이전 백업을 가져올 수 있어.</p><div class="backup-actions"><button class="button primary" id="exportData">JSON 백업 다운로드</button><label class="button ghost file-button">백업 가져오기<input id="importData" type="file" accept="application/json"></label><button class="button ghost danger" id="resetData">초기 데이터로 복원</button></div><pre id="dataStatus" class="data-status">로컬 데이터 저장소 준비 완료</pre></div>
+        <div id="settingsTab" class="admin-panel"><h2>Supabase 연결</h2><p class="muted">Project URL과 anon 또는 publishable 키를 입력하세요. 이 정보는 이 브라우저에만 저장됩니다.</p><form id="supabaseConfigForm" class="editor-form"><label>Supabase Project URL<input name="url" type="url" placeholder="https://xxxxxxxx.supabase.co" required></label><label>Supabase anon / publishable key<textarea name="key" rows="3" placeholder="anon 또는 sb_publishable 키" required></textarea></label><div class="form-actions"><button class="button primary" type="submit">연결 설정 저장</button><button class="button ghost" type="button" id="connectSupabase">연결 테스트</button></div></form><div class="admin-panel-head"><h2>관리자 로그인</h2><span id="authState" class="muted">로그인 상태 확인 중</span></div><form id="adminLoginForm" class="editor-form"><label>관리자 이메일<input name="email" type="email" autocomplete="username" required></label><label>비밀번호<input name="password" type="password" autocomplete="current-password" required></label><div class="form-actions"><button class="button primary" type="submit">로그인</button><button class="button ghost" type="button" id="adminLogout">로그아웃</button></div></form><div class="backup-actions"><button class="button primary" id="syncFromSupabase">서버 데이터 다시 불러오기</button><button class="button ghost" id="uploadSeedData">초기 자료를 Supabase에 등록</button><button class="button ghost" id="exportData">JSON 백업 다운로드</button><label class="button ghost file-button">백업 가져오기<input id="importData" type="file" accept="application/json"></label><button class="button ghost danger" id="resetData">초기 데이터로 복원</button></div><pre id="dataStatus" class="data-status">로컬 저장소 준비 완료 · Supabase 연결 설정 필요</pre></div>
       </div>
     </section>
   </main>
 
   <footer><a class="brand footer-brand" href="#home"><span class="brand-mark">∞</span><span><b>INFINITE</b><small>DIMENSION</small></span></a><p>OFFICIAL UNIVERSE ARCHIVE · FAN-MADE ORIGINAL PROJECT</p><span>© INFINITE DIMENSION</span></footer>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="app.js"></script>
 </body>
 </html>
