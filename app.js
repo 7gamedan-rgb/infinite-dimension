@@ -68,6 +68,10 @@ const portraitMap={
   'DRAWING':'assets/characters/drawing.webp',
   kartit:'assets/characters/kartit.webp',
   '카르팃':'assets/characters/kartit.webp',
+  rellua:'assets/characters/rellua.webp',
+  '렐루아':'assets/characters/rellua.webp',
+  iserehu:'assets/characters/iserehu.webp',
+  '이세레후':'assets/characters/iserehu.webp',
   'KARTIT':'assets/characters/kartit.webp'
 };
 const keys=[c.id,c.name,c.subtitle].filter(Boolean).map(v=>String(v).trim());
