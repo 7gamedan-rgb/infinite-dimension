@@ -44,7 +44,7 @@ async function saveData(){saveLocalData();renderAll();if(remoteMode){if(!isAdmin
 async function loadRemoteData(){const [c,w]=await Promise.all([supabaseClient.from('characters').select('*').order('name'),supabaseClient.from('world_documents').select('*').order('title')]);if(c.error)throw c.error;if(w.error)throw w.error;if(c.data?.length||w.data?.length){
 const remoteCharacters=c.data||[];
 const requestedIds=new Set(remoteCharacters.map(x=>x.id));
-const requestedAdditions=seedCharacters.filter(x=>['drawing','kartit'].includes(x.id)&&!requestedIds.has(x.id));
+const requestedAdditions=seedCharacters.filter(x=>['drawing','kartit','seven-sins','flavor'].includes(x.id)&&!requestedIds.has(x.id));
 data={characters:[...remoteCharacters,...requestedAdditions],world:w.data||[]};
 saveLocalData();selectedCharacter=data.characters[0]?.id||null;selectedWorld=data.world[0]?.id||null;renderAll()
 }
@@ -72,6 +72,12 @@ const portraitMap={
   '렐루아':'assets/characters/rellua.webp',
   iserehu:'assets/characters/iserehu.webp',
   '이세레후':'assets/characters/iserehu.webp',
+  'seven-sins':'assets/characters/seven-sins.webp',
+  '칠대죄':'assets/characters/seven-sins.webp',
+  'SEVEN SINS':'assets/characters/seven-sins.webp',
+  'flavor':'assets/characters/flavor.webp',
+  '곡물쿠키':'assets/characters/flavor.webp',
+  'FLAVOR':'assets/characters/flavor.webp',
   'KARTIT':'assets/characters/kartit.webp'
 };
 const keys=[c.id,c.name,c.subtitle].filter(Boolean).map(v=>String(v).trim());
