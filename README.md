@@ -55,3 +55,11 @@ insert into public.admin_users(user_id) values ('YOUR-AUTH-USER-UUID');
 - INFINITE DIMENSION 타이틀, 버튼, 보라색 강조 색상을 참고 이미지의 배치에 맞게 조정했습니다.
 - 상단/하단 브랜드 표기를 겜단교 / GAME DAN GYO로 변경했습니다.
 - 기존 캐릭터 데이터, 관리자 메뉴, Supabase 연동 코드 및 데이터베이스 스키마는 유지했습니다.
+
+
+## v5 캐릭터 이미지 추가
+- 리몬이스: `assets/characters/limonice.webp` (사용자가 제공한 첫 번째 이미지)
+- 컨텐츠의 마왕: `assets/characters/content-ell.webp` (사용자가 제공한 두 번째 이미지)
+- 도파민의 악마: `assets/characters/dopamine.webp` (사용자가 제공한 세 번째 이미지)
+- 캐릭터 목록 카드와 캐릭터 상세 화면에서 동일한 이미지가 표시됩니다.
+- 기존 Supabase 데이터나 브라우저 저장 데이터가 있어도 세 캐릭터의 지정 이미지가 우선 표시됩니다.
