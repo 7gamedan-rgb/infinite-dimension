@@ -41,7 +41,14 @@ function saveLocalData(){localStorage.setItem(STORAGE_KEY,JSON.stringify(data))}
 function friendlyError(e){const msg=e?.message||String(e);if(/row-level security|permission denied/i.test(msg))return msg+' · admin_users 등록과 RLS 정책을 확인하세요.';if(/relation .* does not exist|could not find the table/i.test(msg))return msg+' · SQL Editor에서 supabase-schema.sql을 먼저 실행하세요.';return msg}
 async function persistAllData(){const chars=data.characters.map(({id,name,subtitle,tag,summary,profile,background,abilities,relations,image})=>({id,name,subtitle,tag,summary,profile,background,abilities,relations,image,updated_at:new Date().toISOString()}));const worlds=data.world.map(({id,title,category,content})=>({id,title,category,content,updated_at:new Date().toISOString()}));const [c,w]=await Promise.all([supabaseClient.from('characters').upsert(chars),supabaseClient.from('world_documents').upsert(worlds)]);if(c.error)throw c.error;if(w.error)throw w.error}
 async function saveData(){saveLocalData();renderAll();if(remoteMode){if(!isAdmin){setStatus('로컬에만 저장됨: Supabase 관리자 로그인이 필요합니다.');return false}try{await persistAllData();setStatus('저장 완료: 로컬 및 Supabase 서버에 반영했습니다.');return true}catch(e){setStatus('서버 저장 실패: '+friendlyError(e));alert('서버 저장 실패: '+friendlyError(e));return false}}setStatus('로컬 브라우저에 저장했습니다. Supabase 연결 후 서버에 공유할 수 있습니다.');return true}
-async function loadRemoteData(){const [c,w]=await Promise.all([supabaseClient.from('characters').select('*').order('name'),supabaseClient.from('world_documents').select('*').order('title')]);if(c.error)throw c.error;if(w.error)throw w.error;if(c.data?.length||w.data?.length){data={characters:c.data||[],world:w.data||[]};saveLocalData();selectedCharacter=data.characters[0]?.id||null;selectedWorld=data.world[0]?.id||null;renderAll()}remoteMode=true;setStatus(`Supabase 읽기 완료 · 캐릭터 ${data.characters.length}명 / 세계관 ${data.world.length}개`)}
+async function loadRemoteData(){const [c,w]=await Promise.all([supabaseClient.from('characters').select('*').order('name'),supabaseClient.from('world_documents').select('*').order('title')]);if(c.error)throw c.error;if(w.error)throw w.error;if(c.data?.length||w.data?.length){
+const remoteCharacters=c.data||[];
+const requestedIds=new Set(remoteCharacters.map(x=>x.id));
+const requestedAdditions=seedCharacters.filter(x=>['drawing','kartit'].includes(x.id)&&!requestedIds.has(x.id));
+data={characters:[...remoteCharacters,...requestedAdditions],world:w.data||[]};
+saveLocalData();selectedCharacter=data.characters[0]?.id||null;selectedWorld=data.world[0]?.id||null;renderAll()
+}
+remoteMode=true;setStatus(`Supabase 읽기 완료 · 캐릭터 ${data.characters.length}명 / 세계관 ${data.world.length}개`)}
 async function refreshAuthState(){if(!supabaseClient){currentUser=null;isAdmin=false;const a=document.getElementById('authState');if(a)a.textContent='Supabase 미연결';return}const {data:sd}=await supabaseClient.auth.getSession();currentUser=sd.session?.user||null;isAdmin=false;if(currentUser){const {data:row,error}=await supabaseClient.from('admin_users').select('user_id').eq('user_id',currentUser.id).maybeSingle();isAdmin=!!row&&!error}const a=document.getElementById('authState');if(a)a.textContent=currentUser?(isAdmin?`관리자 로그인: ${currentUser.email}`:`관리자 권한 없음: ${currentUser.email}`):'로그아웃 상태'}
 async function connectAndLoad(){createSupabaseClient();if(!supabaseClient){setStatus('Supabase JS 라이브러리 또는 연결 설정을 확인하세요.');return}try{const {error}=await supabaseClient.from('characters').select('id').limit(1);if(error)throw error;remoteMode=true;await refreshAuthState();await loadRemoteData();setStatus('Supabase 연결 성공 · 공개 데이터 읽기 가능')}catch(e){setStatus('연결 실패: '+friendlyError(e));alert('Supabase 연결 실패: '+friendlyError(e))}}
 function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
@@ -55,7 +62,13 @@ const portraitMap={
   'DOPAMINE':'assets/characters/dopamine.webp',
   limonice:'assets/characters/limonice.webp',
   '리몬이스':'assets/characters/limonice.webp',
-  'LIMONICE':'assets/characters/limonice.webp'
+  'LIMONICE':'assets/characters/limonice.webp',
+  drawing:'assets/characters/drawing.webp',
+  '드로잉':'assets/characters/drawing.webp',
+  'DRAWING':'assets/characters/drawing.webp',
+  kartit:'assets/characters/kartit.webp',
+  '카르팃':'assets/characters/kartit.webp',
+  'KARTIT':'assets/characters/kartit.webp'
 };
 const keys=[c.id,c.name,c.subtitle].filter(Boolean).map(v=>String(v).trim());
 const image=keys.map(k=>portraitMap[k]).find(Boolean)||c.image;

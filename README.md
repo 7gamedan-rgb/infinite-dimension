@@ -63,3 +63,12 @@ insert into public.admin_users(user_id) values ('YOUR-AUTH-USER-UUID');
 - 도파민의 악마: `assets/characters/dopamine.webp` (사용자가 제공한 세 번째 이미지)
 - 캐릭터 목록 카드와 캐릭터 상세 화면에서 동일한 이미지가 표시됩니다.
 - 기존 Supabase 데이터나 브라우저 저장 데이터가 있어도 세 캐릭터의 지정 이미지가 우선 표시됩니다.
+
+
+## 이번 업데이트
+- 드로잉(`drawing`)과 카르팃(`kartit`) 캐릭터 초상화 추가
+- 캐릭터 카드와 상세 페이지에서 동일한 초상화를 사용
+- Supabase에 두 캐릭터가 아직 없으면 공개 화면에 기본 항목을 보완 표시
+- 기존 Supabase 캐릭터 데이터는 유지하며, 기존 서버 데이터가 우선 적용됨
+
+기존 Supabase 데이터에 두 캐릭터를 영구 저장하려면 관리자 로그인 후 관리자 페이지의 초기 자료 등록 기능을 사용하세요.
