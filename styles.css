@@ -156,3 +156,58 @@ nav a.active:after{content:"";position:absolute;left:-14px;right:-14px;bottom:0;
   object-fit:contain;
   object-position:center;
 }
+
+
+/* v6: reliable character portrait rendering */
+.character-art{
+  height:260px !important;
+  min-height:260px;
+  width:100%;
+  display:flex !important;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  position:relative;
+  background:radial-gradient(ellipse at 50% 35%,#35436b 0%,#171d36 58%,#0b1020 100%);
+}
+.character-art img{
+  display:block !important;
+  visibility:visible !important;
+  opacity:1 !important;
+  width:100% !important;
+  height:100% !important;
+  max-width:100%;
+  max-height:100%;
+  object-fit:contain !important;
+  object-position:center center !important;
+  padding:5px;
+}
+.character-art.image-missing::after{
+  content:"이미지를 불러오지 못했습니다";
+  color:#d9d5f2;
+  font-size:12px;
+}
+.detail-art{
+  min-height:420px;
+  height: min(68vh, 680px);
+  display:flex !important;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  background:radial-gradient(ellipse at 50% 35%,#35436b 0%,#171d36 58%,#0b1020 100%);
+}
+.detail-art img{
+  display:block !important;
+  visibility:visible !important;
+  opacity:1 !important;
+  width:100% !important;
+  height:100% !important;
+  max-height:100% !important;
+  object-fit:contain !important;
+  object-position:center center !important;
+}
+@media(max-width:700px){
+  .character-art{height:230px !important;min-height:230px}
+  .detail-hero{grid-template-columns:1fr !important;gap:24px}
+  .detail-art{height: min(72vh,620px);min-height:320px}
+}

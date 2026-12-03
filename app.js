@@ -47,14 +47,13 @@ async function connectAndLoad(){createSupabaseClient();if(!supabaseClient){setSt
 function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function art(c,cls=''){
 const portraitMap={
-  limonice:'assets/characters/limonice.webp',
-  ell:'assets/characters/content-ell.webp',
-  dopamine:'assets/characters/dopamine.webp'
+  limonice:'./assets/characters/limonice.webp',
+  ell:'./assets/characters/content-ell.webp',
+  dopamine:'./assets/characters/dopamine.webp'
 };
-const image=portraitMap[c.id]||c.image;
-return image
-  ? `<div class="${cls}"><img src="${esc(image)}" alt="${esc(c.name)}" loading="lazy" onerror="this.parentElement.innerHTML='<span class=&quot;placeholder&quot;>✧</span>'"></div>`
-  : `<div class="${cls}"><span class="placeholder">✧</span></div>`;
+const image=portraitMap[String(c.id)]||c.image;
+if(!image)return `<div class="${cls}"><span class="placeholder">✧</span></div>`;
+return `<div class="${cls}"><img src="${esc(image)}" alt="${esc(c.name)}" loading="lazy" decoding="async" onerror="this.onerror=null;this.parentElement.classList.add('image-missing');this.remove()"></div>`;
 }
 function card(c){return `<article class="character-card" data-character="${esc(c.id)}">${art(c,'character-art')}<div class="character-info"><small>${esc(c.subtitle||'CHARACTER')}</small><h3>${esc(c.name)}</h3><p>${esc(c.tag||c.summary||'')}</p></div></article>`}
 function renderCards(){const grid=document.getElementById('characterGrid'),adminGrid=document.getElementById('administratorGrid'),featured=document.getElementById('featuredCharacters');if(!grid)return;const q=(document.getElementById('characterSearch')?.value||'').trim().toLowerCase();const matches=c=>(c.name+c.subtitle+c.tag).toLowerCase().includes(q);const isAdministrator=c=>String(c.id).startsWith('admin-');const characters=data.characters.filter(c=>!isAdministrator(c)&&matches(c));const administrators=data.characters.filter(c=>isAdministrator(c)&&matches(c));grid.innerHTML=characters.map(card).join('')||'<p class="muted">검색 결과가 없습니다.</p>';if(adminGrid)adminGrid.innerHTML=administrators.map(card).join('')||'<p class="muted">검색 결과가 없습니다.</p>';featured.innerHTML=data.characters.filter(c=>!isAdministrator(c)).slice(0,5).map(card).join('');document.getElementById('characterCount').textContent=`/ ${data.characters.filter(c=>!isAdministrator(c)).length}`;const adminCount=document.getElementById('administratorCount');if(adminCount)adminCount.textContent=`/ ${data.characters.filter(isAdministrator).length}`;document.querySelectorAll('[data-character]').forEach(el=>el.addEventListener('click',()=>showCharacter(el.dataset.character)))}
