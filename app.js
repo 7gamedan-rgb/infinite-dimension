@@ -5,11 +5,11 @@ const seedCharacters=[
 {id:'limonice',name:'리몬이스',subtitle:'LIMONICE',tag:'반신반룡',summary:'반신반룡의 특성을 지니며 경계와 관련된 사도적 설정을 보유한다.',profile:'반신반룡의 특성을 지닌 존재로, 경계와 관련된 사도적 설정을 보유한다.',background:'드로잉과 깊은 관계를 맺고 있다.',abilities:'독자적인 능력과 존재적 특성을 지닌다. 구체적인 능력 상세는 추후 추가한다.',relations:'드로잉과 깊은 관계를 맺고 있다.',image:''},
 {id:'drawing',name:'드로잉',subtitle:'DRAWING',tag:'슬라임 마녀',summary:'슬라임 마녀의 특성을 지니며 지식과 관련된 사도적 설정을 보유한다.',profile:'슬라임 마녀의 특성을 지닌 존재로, 지식과 관련된 사도적 설정을 보유한다.',background:'리몬이스와 서로 깊은 관계를 맺고 있다.',abilities:'일반적인 생명체와는 구분되는 구조와 특성을 지닌다.',relations:'리몬이스와 깊은 관계를 맺고 있다.',image:''},
 {id:'rellua',name:'렐루아',subtitle:'RELLUA',tag:'무장 운용자',summary:'수천만에 달하는 무장을 축소하여 운용하는 전투적 특성을 지닌 주인공.',profile:'다수의 무장과 전투 능력을 활용하는 독특한 전투 방식을 지닌다.',background:'주요 과거 및 성격 정보는 추후 추가한다.',abilities:'수천만에 달하는 무장을 축소하여 운용하는 능력을 특징으로 한다.',relations:'주요 관계 정보는 추후 추가한다.',image:''},
-{id:'flavor',name:'곡물쿠키',subtitle:'FLAVOR',image:'assets/characters/flavor.webp',tag:'플레버',summary:'자캐 플레버와 연결된 주인공.',profile:'자캐 플레버와 연결된 주인공이다.',background:'대격변 이후 기존의 신체와 자캐의 신체 및 존재적 특성이 연결되는 경험을 겪는다.',abilities:'세부 능력은 추후 공식 설정을 추가한다.',relations:'다른 주인공들과 함께 변화한 현실 속에서 활동한다.',image:'assets/characters/flavor.webp'},
+{id:'flavor',name:'곡물쿠키',subtitle:'FLAVOR',tag:'플레버',summary:'자캐 플레버와 연결된 주인공.',profile:'자캐 플레버와 연결된 주인공이다.',background:'대격변 이후 기존의 신체와 자캐의 신체 및 존재적 특성이 연결되는 경험을 겪는다.',abilities:'세부 능력은 추후 공식 설정을 추가한다.',relations:'다른 주인공들과 함께 변화한 현실 속에서 활동한다.',image:''},
 {id:'iserehu',name:'이세레후',subtitle:'ISEREHU',tag:'저격수',summary:'게임과 이세계적 요소가 결합된 캐릭터 설정을 기반으로 하는 주인공.',profile:'게임과 이세계적 요소가 결합된 캐릭터 설정을 기반으로 한다.',background:'독자적인 캐릭터 구성과 능력 구조를 보유한다.',abilities:'저격을 중심으로 한 전투 특성을 지닌다.',relations:'주요 관계 정보는 추후 추가한다.',image:''},
 {id:'kartit',name:'카르팃',subtitle:'KARTIT',tag:'타제국의 공주',summary:'타제국의 공주라는 캐릭터 설정을 기반으로 하는 주인공.',profile:'타제국의 공주라는 캐릭터 설정을 기반으로 한다.',background:'주요 과거 및 성격 정보는 추후 추가한다.',abilities:'강력한 신체 능력과 다양한 무기를 다루는 웨폰 마스터적 특성을 지닌다.',relations:'주요 관계 정보는 추후 추가한다.',image:''},
-{id:'seven-sins',name:'칠대죄',subtitle:'SEVEN SINS',image:'assets/characters/seven-sins.webp',tag:'일곱 대죄',summary:'일곱 대죄와 관련된 특성을 지닌 독립적인 존재.',profile:'일곱 대죄와 관련된 특성을 지닌 독립적인 존재다.',background:'컨텐츠 엘과 가까운 관계를 맺고 있다.',abilities:'자동 반격과 풀 카운터 등 독특한 전투 구조를 보유한다.',relations:'컨텐츠의 마왕과 가까운 관계를 맺고 있다.',image:'assets/characters/seven-sins.webp'},
-{id:'stella',name:'스텔라',subtitle:'SITRIE',tag:'타락한 수녀',summary:'수녀라는 배경에서 출발해 도파민과 계약을 맺은 시트리에와 연결된 주인공.',profile:'자캐 시트리에와 연결된 주인공이다.',background:'수녀라는 배경에서 출발했으나 신앙과 기도의 반복에 지루함을 느끼고 타락하여 도파민과 계약을 맺었다.',abilities:'도파민의 힘을 활용하면서도 독자적인 능력 운용을 보여준다.',relations:'도파민과 계약을 맺었다.',image:'assets/characters/stella.webp'},
+{id:'seven-sins',name:'칠대죄',subtitle:'SEVEN SINS',tag:'일곱 대죄',summary:'일곱 대죄와 관련된 특성을 지닌 독립적인 존재.',profile:'일곱 대죄와 관련된 특성을 지닌 독립적인 존재다.',background:'컨텐츠 엘과 가까운 관계를 맺고 있다.',abilities:'자동 반격과 풀 카운터 등 독특한 전투 구조를 보유한다.',relations:'컨텐츠의 마왕과 가까운 관계를 맺고 있다.',image:''},
+{id:'stella',name:'스텔라',subtitle:'SITRIE',tag:'타락한 수녀',summary:'수녀라는 배경에서 출발해 도파민과 계약을 맺은 시트리에와 연결된 주인공.',profile:'자캐 시트리에와 연결된 주인공이다.',background:'수녀라는 배경에서 출발했으나 신앙과 기도의 반복에 지루함을 느끼고 타락하여 도파민과 계약을 맺었다.',abilities:'도파민의 힘을 활용하면서도 독자적인 능력 운용을 보여준다.',relations:'도파민과 계약을 맺었다.',image:''},
 {id:'admin-boundary',name:'경계',subtitle:'BOUNDARY',tag:'경계의 관리자',summary:'무한 차원의 관리자 중 하나. 상세 설정은 추후 공개된다.',profile:'경계의 관리자. 상세 프로필은 추후 공식 설정을 추가한다.',background:'과거와 구원 서사는 추후 추가한다.',abilities:'권능과 능력은 추후 추가한다.',relations:'관계 및 기타 설정은 추후 추가한다.',image:''},
 {id:'admin-knowledge',name:'지식',subtitle:'KNOWLEDGE',tag:'지식의 관리자',summary:'무한 차원의 관리자 중 하나. 상세 설정은 추후 공개된다.',profile:'지식의 관리자. 상세 프로필은 추후 공식 설정을 추가한다.',background:'과거와 구원 서사는 추후 추가한다.',abilities:'권능과 능력은 추후 추가한다.',relations:'관계 및 기타 설정은 추후 추가한다.',image:''},
 {id:'admin-nothingness',name:'허무',subtitle:'NIHILITY',tag:'허무의 관리자',summary:'무한 차원의 관리자 중 하나. 상세 설정은 추후 공개된다.',profile:'허무의 관리자. 상세 프로필은 추후 공식 설정을 추가한다.',background:'과거와 구원 서사는 추후 추가한다.',abilities:'권능과 능력은 추후 추가한다.',relations:'관계 및 기타 설정은 추후 추가한다.',image:''},
@@ -33,7 +33,25 @@ const CONFIG_KEY='infinite_dimension_v1_supabase_config';
 let data=loadData(), selectedCharacter=data.characters[0]?.id||null, selectedWorld=data.world[0]?.id||null;
 let supabaseClient=null, currentUser=null, isAdmin=false, remoteMode=false;
 function clone(x){return JSON.parse(JSON.stringify(x))}
-function loadData(){try{const d=JSON.parse(localStorage.getItem(STORAGE_KEY));if(d&&Array.isArray(d.characters)&&Array.isArray(d.world)){const additions=seedCharacters.filter(x=>['seven-sins','flavor','stella'].includes(x.id));for(const item of additions){const found=d.characters.find(c=>c.id===item.id);if(found){found.image=item.image;}else{d.characters.push(clone(item));}}return d;}}catch(e){}return {characters:clone(seedCharacters),world:clone(seedWorld)}}
+const CHARACTER_PORTRAITS={
+  rellua:'assets/characters/rellua.webp',
+  iserehu:'assets/characters/iserehu.webp',
+  'seven-sins':'assets/characters/seven-sins.webp',
+  flavor:'assets/characters/flavor.webp',
+  stella:'assets/characters/stella.webp'
+};
+function applyCharacterPortraits(characters){
+  for(const [id,image] of Object.entries(CHARACTER_PORTRAITS)){
+    let character=characters.find(item=>item.id===id);
+    if(!character){
+      const seed=seedCharacters.find(item=>item.id===id);
+      if(seed){character=clone(seed);characters.push(character);}
+    }
+    if(character)character.image=image;
+  }
+  return characters;
+}
+function loadData(){try{const d=JSON.parse(localStorage.getItem(STORAGE_KEY));if(d&&Array.isArray(d.characters)&&Array.isArray(d.world)){d.characters=applyCharacterPortraits(d.characters);return d}}catch(e){}const characters=applyCharacterPortraits(clone(seedCharacters));return {characters,world:clone(seedWorld)}}
 function setStatus(message){const el=document.getElementById('dataStatus');if(el)el.textContent=message}
 function getConfig(){try{return JSON.parse(localStorage.getItem(CONFIG_KEY)||'{}')}catch(e){return {}}}
 function createSupabaseClient(){const cfg=getConfig();if(!cfg.url||!cfg.key||!window.supabase?.createClient){supabaseClient=null;return null}try{supabaseClient=window.supabase.createClient(cfg.url.trim(),cfg.key.trim());return supabaseClient}catch(e){supabaseClient=null;setStatus('연결 설정 오류: '+e.message);return null}}
@@ -41,50 +59,31 @@ function saveLocalData(){localStorage.setItem(STORAGE_KEY,JSON.stringify(data))}
 function friendlyError(e){const msg=e?.message||String(e);if(/row-level security|permission denied/i.test(msg))return msg+' · admin_users 등록과 RLS 정책을 확인하세요.';if(/relation .* does not exist|could not find the table/i.test(msg))return msg+' · SQL Editor에서 supabase-schema.sql을 먼저 실행하세요.';return msg}
 async function persistAllData(){const chars=data.characters.map(({id,name,subtitle,tag,summary,profile,background,abilities,relations,image})=>({id,name,subtitle,tag,summary,profile,background,abilities,relations,image,updated_at:new Date().toISOString()}));const worlds=data.world.map(({id,title,category,content})=>({id,title,category,content,updated_at:new Date().toISOString()}));const [c,w]=await Promise.all([supabaseClient.from('characters').upsert(chars),supabaseClient.from('world_documents').upsert(worlds)]);if(c.error)throw c.error;if(w.error)throw w.error}
 async function saveData(){saveLocalData();renderAll();if(remoteMode){if(!isAdmin){setStatus('로컬에만 저장됨: Supabase 관리자 로그인이 필요합니다.');return false}try{await persistAllData();setStatus('저장 완료: 로컬 및 Supabase 서버에 반영했습니다.');return true}catch(e){setStatus('서버 저장 실패: '+friendlyError(e));alert('서버 저장 실패: '+friendlyError(e));return false}}setStatus('로컬 브라우저에 저장했습니다. Supabase 연결 후 서버에 공유할 수 있습니다.');return true}
-async function loadRemoteData(){const [c,w]=await Promise.all([supabaseClient.from('characters').select('*').order('name'),supabaseClient.from('world_documents').select('*').order('title')]);if(c.error)throw c.error;if(w.error)throw w.error;if(c.data?.length||w.data?.length){
-const remoteCharacters=c.data||[];
-const requestedIds=new Set(remoteCharacters.map(x=>x.id));
-const requestedAdditions=seedCharacters.filter(x=>['drawing','kartit','seven-sins','flavor','stella'].includes(x.id)&&!requestedIds.has(x.id));
-const mergedCharacters=[...remoteCharacters,...requestedAdditions];
- for(const item of seedCharacters.filter(x=>['seven-sins','flavor','stella'].includes(x.id))){const found=mergedCharacters.find(x=>x.id===item.id);if(found)found.image=item.image;}
- data={characters:mergedCharacters,world:w.data||[]};
-saveLocalData();selectedCharacter=data.characters[0]?.id||null;selectedWorld=data.world[0]?.id||null;renderAll()
+async function loadRemoteData(){
+const [c,w]=await Promise.all([supabaseClient.from('characters').select('*').order('name'),supabaseClient.from('world_documents').select('*').order('title')]);
+if(c.error)throw c.error;if(w.error)throw w.error;
+if(c.data?.length||w.data?.length){
+  const remoteCharacters=c.data||[];
+  const requestedIds=new Set(remoteCharacters.map(x=>x.id));
+  const requestedAdditions=seedCharacters.filter(x=>['drawing','kartit','rellua','iserehu','seven-sins','flavor','stella'].includes(x.id)&&!requestedIds.has(x.id));
+  data={characters:applyCharacterPortraits([...remoteCharacters,...requestedAdditions]),world:w.data||[]};
+  saveLocalData();selectedCharacter=data.characters[0]?.id||null;selectedWorld=data.world[0]?.id||null;renderAll();
 }
-remoteMode=true;setStatus(`Supabase 읽기 완료 · 캐릭터 ${data.characters.length}명 / 세계관 ${data.world.length}개`)}
+remoteMode=true;setStatus(`Supabase 읽기 완료 · 캐릭터 ${data.characters.length}명 / 세계관 ${data.world.length}개`)
+}
 async function refreshAuthState(){if(!supabaseClient){currentUser=null;isAdmin=false;const a=document.getElementById('authState');if(a)a.textContent='Supabase 미연결';return}const {data:sd}=await supabaseClient.auth.getSession();currentUser=sd.session?.user||null;isAdmin=false;if(currentUser){const {data:row,error}=await supabaseClient.from('admin_users').select('user_id').eq('user_id',currentUser.id).maybeSingle();isAdmin=!!row&&!error}const a=document.getElementById('authState');if(a)a.textContent=currentUser?(isAdmin?`관리자 로그인: ${currentUser.email}`:`관리자 권한 없음: ${currentUser.email}`):'로그아웃 상태'}
 async function connectAndLoad(){createSupabaseClient();if(!supabaseClient){setStatus('Supabase JS 라이브러리 또는 연결 설정을 확인하세요.');return}try{const {error}=await supabaseClient.from('characters').select('id').limit(1);if(error)throw error;remoteMode=true;await refreshAuthState();await loadRemoteData();setStatus('Supabase 연결 성공 · 공개 데이터 읽기 가능')}catch(e){setStatus('연결 실패: '+friendlyError(e));alert('Supabase 연결 실패: '+friendlyError(e))}}
 function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function art(c,cls=''){
 const portraitMap={
-  ell:'assets/characters/content-ell.webp',
-  '컨텐츠의 마왕':'assets/characters/content-ell.webp',
-  'KUNTENTSU ELL':'assets/characters/content-ell.webp',
-  dopamine:'assets/characters/dopamine.webp',
-  '도파민':'assets/characters/dopamine.webp',
-  'DOPAMINE':'assets/characters/dopamine.webp',
-  limonice:'assets/characters/limonice.webp',
-  '리몬이스':'assets/characters/limonice.webp',
-  'LIMONICE':'assets/characters/limonice.webp',
-  drawing:'assets/characters/drawing.webp',
-  '드로잉':'assets/characters/drawing.webp',
-  'DRAWING':'assets/characters/drawing.webp',
-  kartit:'assets/characters/kartit.webp',
-  '카르팃':'assets/characters/kartit.webp',
-  rellua:'assets/characters/rellua.webp',
-  '렐루아':'assets/characters/rellua.webp',
-  iserehu:'assets/characters/iserehu.webp',
-  '이세레후':'assets/characters/iserehu.webp',
-  'seven-sins':'assets/characters/seven-sins.webp',
-  '칠대죄':'assets/characters/seven-sins.webp',
-  'SEVEN SINS':'assets/characters/seven-sins.webp',
-  'flavor':'assets/characters/flavor.webp',
-  '곡물쿠키':'assets/characters/flavor.webp',
-  'FLAVOR':'assets/characters/flavor.webp',
-  'KARTIT':'assets/characters/kartit.webp'
+  ell:'assets/characters/content-ell.webp','컨텐츠의 마왕':'assets/characters/content-ell.webp','KUNTENTSU ELL':'assets/characters/content-ell.webp',
+  dopamine:'assets/characters/dopamine.webp','도파민':'assets/characters/dopamine.webp','DOPAMINE':'assets/characters/dopamine.webp',
+  limonice:'assets/characters/limonice.webp','리몬이스':'assets/characters/limonice.webp','LIMONICE':'assets/characters/limonice.webp',
+  drawing:'assets/characters/drawing.webp','드로잉':'assets/characters/drawing.webp','DRAWING':'assets/characters/drawing.webp',
+  kartit:'assets/characters/kartit.webp','카르팃':'assets/characters/kartit.webp','KARTIT':'assets/characters/kartit.webp'
 };
 const keys=[c.id,c.name,c.subtitle].filter(Boolean).map(v=>String(v).trim());
-const fixedPortraits={'seven-sins':'assets/characters/seven-sins.webp','flavor':'assets/characters/flavor.webp','stella':'assets/characters/stella.webp'};
- const image=fixedPortraits[c.id]||keys.map(k=>portraitMap[k]).find(Boolean)||c.image;
+const image=CHARACTER_PORTRAITS[c.id]||keys.map(k=>portraitMap[k]).find(Boolean)||c.image;
 if(!image)return `<div class="${cls}"><span class="placeholder">✧</span></div>`;
 return `<div class="${cls}"><img src="${esc(image)}" alt="${esc(c.name)}" loading="lazy" decoding="async" onerror="this.onerror=null;this.parentElement.classList.add('image-missing');this.remove()"></div>`;
 }
