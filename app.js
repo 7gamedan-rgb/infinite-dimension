@@ -47,11 +47,18 @@ async function connectAndLoad(){createSupabaseClient();if(!supabaseClient){setSt
 function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function art(c,cls=''){
 const portraitMap={
-  limonice:'./assets/characters/limonice.webp',
-  ell:'./assets/characters/content-ell.webp',
-  dopamine:'./assets/characters/dopamine.webp'
+  ell:'assets/characters/content-ell.webp',
+  '컨텐츠의 마왕':'assets/characters/content-ell.webp',
+  'KUNTENTSU ELL':'assets/characters/content-ell.webp',
+  dopamine:'assets/characters/dopamine.webp',
+  '도파민':'assets/characters/dopamine.webp',
+  'DOPAMINE':'assets/characters/dopamine.webp',
+  limonice:'assets/characters/limonice.webp',
+  '리몬이스':'assets/characters/limonice.webp',
+  'LIMONICE':'assets/characters/limonice.webp'
 };
-const image=portraitMap[String(c.id)]||c.image;
+const keys=[c.id,c.name,c.subtitle].filter(Boolean).map(v=>String(v).trim());
+const image=keys.map(k=>portraitMap[k]).find(Boolean)||c.image;
 if(!image)return `<div class="${cls}"><span class="placeholder">✧</span></div>`;
 return `<div class="${cls}"><img src="${esc(image)}" alt="${esc(c.name)}" loading="lazy" decoding="async" onerror="this.onerror=null;this.parentElement.classList.add('image-missing');this.remove()"></div>`;
 }
