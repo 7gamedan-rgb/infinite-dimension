@@ -274,3 +274,18 @@ nav a.active:after{content:"";position:absolute;left:-14px;right:-14px;bottom:0;
   .character-art { height: 190px !important; min-height: 190px; }
   .character-info { padding: 11px; }
 }
+
+
+/* v10: CSS hash navigation fallback + mobile touch safety */
+@media (max-width: 800px) {
+  .topbar { position: sticky; top: 0; z-index: 5000; }
+  #mainNav { z-index: 5001; pointer-events: auto; }
+  #mainNav a { display: flex; position: relative; z-index: 5002; min-height: 52px; touch-action: manipulation; }
+  .mobile-menu { position: relative; z-index: 5003; touch-action: manipulation; }
+}
+/* If a mobile browser delays or blocks the JS route handler, the hash target
+   still exposes the requested page without requiring a script event. */
+@supports selector(body:has(.page:target)) {
+  body:has(.page:target) .page.active:not(:target) { display: none !important; }
+  .page:target { display: block !important; }
+}
