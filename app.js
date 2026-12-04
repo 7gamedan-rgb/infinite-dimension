@@ -119,4 +119,4 @@ document.getElementById('worldForm').onsubmit=async e=>{e.preventDefault();const
 document.getElementById('exportData').onclick=()=>{const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='infinite-dimension-backup.json';a.click();URL.revokeObjectURL(url)};
 document.getElementById('importData').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{const d=JSON.parse(await file.text());if(!Array.isArray(d.characters)||!Array.isArray(d.world))throw Error('형식이 올바르지 않습니다.');data=d;selectedCharacter=data.characters[0]?.id||null;saveData();alert('백업을 가져왔어.')}catch(err){alert('백업 파일을 읽지 못했어: '+err.message)}e.target.value=''};
 document.getElementById('resetData').onclick=()=>{if(!confirm('현재 브라우저의 데이터를 초기 설정으로 되돌릴까?'))return;data={characters:clone(seedCharacters),world:clone(seedWorld)};selectedCharacter=data.characters[0].id;saveData();document.getElementById('dataStatus').textContent='초기 데이터로 복원 완료'};
-route();renderCards();
+route();renderAll();
