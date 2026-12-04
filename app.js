@@ -107,11 +107,19 @@ mobileMenu.onclick=()=>{
   mobileMenu.setAttribute('aria-expanded',String(opened));
   mobileMenu.setAttribute('aria-label',opened?'메뉴 닫기':'메뉴 열기');
 };
-mainNav.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{
+mainNav.querySelectorAll('a').forEach(link=>link.addEventListener('click',event=>{
+  event.preventDefault();
+  const target=link.getAttribute('href');
+  if(!target || !target.startsWith('#')) return;
+  // 모바일 메뉴에서 링크를 누르면 hashchange 이벤트에만 의존하지 않고
+  // 즉시 주소와 화면을 함께 갱신한다.
+  if(location.hash!==target) history.pushState(null,'',target);
   mainNav.classList.remove('open');
   mobileMenu.setAttribute('aria-expanded','false');
   mobileMenu.setAttribute('aria-label','메뉴 열기');
+  route();
 }));
+window.addEventListener('popstate',route);
 
 document.getElementById('supabaseConfigForm').onsubmit=e=>{e.preventDefault();const f=e.currentTarget;localStorage.setItem(CONFIG_KEY,JSON.stringify({url:f.elements.url.value.trim(),key:f.elements.key.value.trim()}));createSupabaseClient();setStatus('연결 설정을 이 브라우저에 저장했습니다. 연결 테스트를 눌러 확인하세요.');refreshAuthState()};
 document.getElementById('connectSupabase').onclick=connectAndLoad;
