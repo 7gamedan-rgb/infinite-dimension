@@ -99,7 +99,19 @@ function renderWorldEditors(){const box=document.getElementById('worldEditorList
 function renderAll(){renderCards();if(document.getElementById('admin')?.classList.contains('active'))renderAdmin()}
 document.getElementById('characterSearch').addEventListener('input',renderCards);
 document.getElementById('backCharacters').onclick=()=>{location.hash='#characters'};
-document.getElementById('mobileMenu').onclick=()=>document.getElementById('mainNav').classList.toggle('open');
+const mobileMenu=document.getElementById('mobileMenu');
+const mainNav=document.getElementById('mainNav');
+mobileMenu.setAttribute('aria-expanded','false');
+mobileMenu.onclick=()=>{
+  const opened=mainNav.classList.toggle('open');
+  mobileMenu.setAttribute('aria-expanded',String(opened));
+  mobileMenu.setAttribute('aria-label',opened?'메뉴 닫기':'메뉴 열기');
+};
+mainNav.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{
+  mainNav.classList.remove('open');
+  mobileMenu.setAttribute('aria-expanded','false');
+  mobileMenu.setAttribute('aria-label','메뉴 열기');
+}));
 
 document.getElementById('supabaseConfigForm').onsubmit=e=>{e.preventDefault();const f=e.currentTarget;localStorage.setItem(CONFIG_KEY,JSON.stringify({url:f.elements.url.value.trim(),key:f.elements.key.value.trim()}));createSupabaseClient();setStatus('연결 설정을 이 브라우저에 저장했습니다. 연결 테스트를 눌러 확인하세요.');refreshAuthState()};
 document.getElementById('connectSupabase').onclick=connectAndLoad;
