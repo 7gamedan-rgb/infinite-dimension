@@ -1,0 +1,27 @@
+name: Build downloadable site ZIP
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'styles.css'
+      - 'app.js'
+      - 'assets/**'
+      - 'supabase-schema.sql'
+      - 'README.md'
+      - 'UPLOAD_GUIDE_KO.txt'
+      - '.github/workflows/build-site-zip.yml'
+  workflow_dispatch:
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Package complete website
+        run: |
+          zip -r INFINITE_DIMENSION_mobile_pc.zip index.html styles.css app.js assets supabase-schema.sql README.md UPLOAD_GUIDE_KO.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: INFINITE_DIMENSION_mobile_pc
+          path: INFINITE_DIMENSION_mobile_pc.zip
+          retention-days: 7
