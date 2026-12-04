@@ -211,3 +211,66 @@ nav a.active:after{content:"";position:absolute;left:-14px;right:-14px;bottom:0;
   .detail-hero{grid-template-columns:1fr !important;gap:24px}
   .detail-art{height: min(72vh,620px);min-height:320px}
 }
+
+
+/* Responsive navigation and content access patch — 2026-12-05 */
+@media (max-width: 800px) {
+  .topbar { position: sticky; top: 0; z-index: 1000; }
+  #mainNav {
+    display: none !important;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 1001;
+    height: auto;
+    max-height: calc(100dvh - 62px);
+    overflow-y: auto;
+    padding: 18px 22px 24px;
+    background: rgba(9, 11, 20, .98);
+    border-bottom: 1px solid var(--line);
+    backdrop-filter: blur(18px);
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+  #mainNav.open { display: flex !important; }
+  #mainNav a {
+    min-height: 48px;
+    padding: 12px 4px;
+    font-size: 12px;
+    border-bottom: 1px solid rgba(166,184,225,.10);
+  }
+  #mainNav a.active:after { display: none; }
+  .mobile-menu {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    margin-left: auto;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .admin-link { margin-left: 8px; white-space: nowrap; }
+  .page-banner { overflow-wrap: anywhere; }
+  .section-wrap { min-width: 0; }
+  .character-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .character-card { min-width: 0; }
+  .character-info { min-width: 0; }
+  .character-info h3, .character-info p { overflow-wrap: anywhere; }
+  .world-content, .character-world, .administrator-world { min-width: 0; }
+  .cosmos-level { overflow-wrap: anywhere; }
+  .world-card { min-width: 0; }
+  .hero-actions { flex-wrap: wrap; }
+}
+@media (max-width: 380px) {
+  .topbar { padding-left: 12px; padding-right: 10px; }
+  .brand { gap: 7px; font-size: 12px; }
+  .brand-mark { font-size: 32px; }
+  .brand small { font-size: 7px; }
+  .admin-link { padding: 8px 9px; font-size: 8px; }
+  .character-grid { gap: 9px; }
+  .character-art { height: 190px !important; min-height: 190px; }
+  .character-info { padding: 11px; }
+}
