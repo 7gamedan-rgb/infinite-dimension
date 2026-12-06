@@ -30,7 +30,6 @@ const seedWorld=[
 {id:'independence',title:'세계와 캐릭터의 독립성',category:'핵심 원칙',content:'캐릭터 세계관은 특정 캐릭터가 존재한다는 이유만으로 그 캐릭터에게 세계 전체의 권한이 부여되는 구조가 아니다.\n\n캐릭터와 세계는 서로 연결되어 있을 수 있지만, 세계의 법칙과 역사, 인과관계는 개별 캐릭터의 존재와 별개로 유지될 수도 있다. 세계 자체의 구조와 캐릭터의 능력 및 권능은 서로 구분되는 요소다.'}
 ];
 const CONFIG_KEY='infinite_dimension_v1_supabase_config';
-let data=loadData(), selectedCharacter=data.characters[0]?.id||null, selectedWorld=data.world[0]?.id||null;
 let supabaseClient=null, currentUser=null, isAdmin=false, remoteMode=false;
 function clone(x){return JSON.parse(JSON.stringify(x))}
 const CHARACTER_PORTRAITS={
@@ -51,6 +50,7 @@ function applyCharacterPortraits(characters){
   }
   return characters;
 }
+let data=loadData(), selectedCharacter=data.characters[0]?.id||null, selectedWorld=data.world[0]?.id||null;
 function mergeSeedRecords(records,seeds){const list=Array.isArray(records)?records:[];const ids=new Set(list.map(x=>String(x.id)));return [...list,...seeds.filter(x=>!ids.has(String(x.id))).map(clone)]}
 function loadData(){try{const d=JSON.parse(localStorage.getItem(STORAGE_KEY));if(d&&Array.isArray(d.characters)&&Array.isArray(d.world)){d.characters=applyCharacterPortraits(mergeSeedRecords(d.characters,seedCharacters));d.world=mergeSeedRecords(d.world,seedWorld);return d}}catch(e){}return {characters:applyCharacterPortraits(clone(seedCharacters)),world:clone(seedWorld)}}
 function setStatus(message){const el=document.getElementById('dataStatus');if(el)el.textContent=message}
